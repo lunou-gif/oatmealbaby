@@ -2,35 +2,31 @@
    SHOP SETTINGS — edit these, everything else updates itself.
    ============================================================ */
 const SHOP = {
-  price: 59,
-
-  // Stripe Payment Link. The selected color/size/style is sent along
-  // as client_reference_id (e.g. "grey_6-18M_split") on each payment.
-  checkoutUrl: "https://buy.stripe.com/fZueVe4NrfIAe1N8Hp53O00",
-  links: {
-    // "grey|6-18M|split": "https://buy.stripe.com/xxxx",
-  },
+  // Price and Stripe Payment Link are set per style, under "styles" below.
+  // The selected style and color are sent along as client_reference_id
+  // (e.g. "split_elephant") on each payment.
 
   contactEmail: "",
   instagram: "",   // e.g. "https://instagram.com/oatmealbaby"
 
   colors: [
-    { id: "grey",   name: "Grey Mix",       hex: "#B9B8B6",
-      imgs: ["grey-long", "grey-short", "grey-back", "grey-gown", "grey-liner"] },
-    { id: "almond", name: "Heather Almond", hex: "#E7DCC8",
-      imgs: ["almond-split", "almond-back", "almond-bag", "almond-liner"] },
-    { id: "forest", name: "Heather Forest", hex: "#4A5440",
-      imgs: ["forest-long", "forest-short", "forest-sleeveless", "forest-back"] },
-    { id: "lake",   name: "Heather Lake",   hex: "#3A4766",
-      imgs: ["lake-long", "lake-short", "lake-sleeveless", "lake-back"] },
+    { id: "elephant", name: "Heather Elephant", hex: "#B9B8B6",
+      imgs: {
+        split:   ["elephant-features", "elephant-sleeve", "elephant-liner", "elephant-leg-modes", "elephant-back"],
+        bag:     ["elephant-sack-front", "elephant-sack-features", "elephant-sack-sleeve", "elephant-sack-liner", "elephant-sack-opening", "elephant-sack-sleeve-closeup"],
+      } },
+    { id: "oatmeal",  name: "Heather Oatmeal",  hex: "#E7DCC8",
+      imgs: { split: ["oatmeal-features", "oatmeal-sleeve", "oatmeal-liner", "oatmeal-leg-modes", "oatmeal-back"] } },
+    { id: "forest",   name: "Heather Forest",   hex: "#4A5440",
+      imgs: { bag: ["forest-front", "forest-features", "forest-sleeve", "forest-liner", "forest-opening", "forest-sleeve-closeup"] } },
+    { id: "lake",     name: "Heather Lake",     hex: "#3A4766",
+      imgs: { split: ["lake-features", "lake-sleeve", "lake-liner", "lake-leg-modes", "lake-back"] } },
   ],
-  sizes: [
-    { id: "6-18M",  name: "6–18 months",  age: "6 to 18 months" },
-    { id: "18-36M", name: "18–36 months", age: "18 months to 3 years" },
-  ],
+  // Each style has its own price, Stripe Payment Link and colors (ids from the list above).
+  // Leave checkoutUrl empty until that style's Stripe link charges the right price.
   styles: [
-    { id: "split",   name: "Split-leg" },
-    { id: "classic", name: "Classic bag" },
+    { id: "split", name: "Split leg", price: 49, checkoutUrl: "", colors: ["oatmeal", "lake", "elephant"] },
+    { id: "bag",   name: "Bag",       price: 45, checkoutUrl: "", colors: ["forest", "elephant"] },
   ],
 
   // Creator videos (files in videos/). Shown in "Real families".
@@ -38,7 +34,7 @@ const SHOP = {
     { file: "olive",    name: "Olive Ningasca",  note: "Bedtime in Heather Lake" },
     { file: "shayna1",  name: "Shayna Hyman",    note: "Heather Lake at home" },
     { file: "roxanne",  name: "Roxanne Alford",  note: "Heather Forest at playtime" },
-    { file: "ashlee",   name: "Ashlee Gonzales", note: "Grey Mix review" },
+    { file: "ashlee",   name: "Ashlee Gonzales", note: "Heather Elephant review" },
     { file: "sedla",    name: "Sedla Cayir",     note: "Summer nights, sleeveless" },
     { file: "mahrukh",  name: "Mah Rukh",        note: "First look at Oatmeal" },
     { file: "rebekah",  name: "Rebekah Hedley",  note: "Every way to wear it" },
@@ -51,14 +47,12 @@ const SHOP = {
 
 const $ = (s) => document.querySelector(s);
 const img = (n) => `images/${n}.jpg`;
-const state = { color: SHOP.colors[0], size: SHOP.sizes[0], style: SHOP.styles[0], img: null };
+const state = { style: SHOP.styles[0], color: null, img: null };
+const colorsFor = (style) => style.colors.map((id) => SHOP.colors.find((c) => c.id === id));
 
-document.querySelectorAll("[data-price]").forEach((el) => (el.textContent = "$" + SHOP.price));
+const fromPrice = Math.min(...SHOP.styles.map((s) => s.price));
+document.querySelectorAll("[data-price]").forEach((el) => (el.textContent = "$" + fromPrice));
 $("#year").textContent = new Date().getFullYear();
-$("#faq-sizes").textContent =
-  "Two sizes: " + SHOP.sizes.map((s) => `${s.name}`).join(" and ") +
-  ". Between sizes? Size up: the sleeves snap off and the split legs leave room to grow.";
-$("#size-rows").innerHTML = SHOP.sizes.map((s) => `<tr><td>${s.name}</td><td>${s.age}</td></tr>`).join("");
 
 const contact = $("#contact");
 if (SHOP.contactEmail) contact.innerHTML += `<a href="mailto:${SHOP.contactEmail}">${SHOP.contactEmail}</a>`;
@@ -106,9 +100,11 @@ function pills(container, items, key) {
 }
 
 function render() {
+  const colors = colorsFor(state.style);
+  if (!colors.includes(state.color)) { state.color = colors[0]; state.img = null; }
   const sw = $("#swatches");
   sw.innerHTML = "";
-  SHOP.colors.forEach((c) => {
+  colors.forEach((c) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "swatch"; b.style.background = c.hex;
     b.title = c.name; b.setAttribute("aria-label", c.name);
@@ -117,10 +113,10 @@ function render() {
     sw.appendChild(b);
   });
   $("#color-name").textContent = state.color.name;
-  pills($("#sizes"), SHOP.sizes, "size");
   pills($("#styles"), SHOP.styles, "style");
 
-  const imgs = state.color.imgs;
+  const set = state.color.imgs;
+  const imgs = set[state.style.id];
   if (!imgs.includes(state.img)) state.img = imgs[0];
   const main = $("#shop-img");
   main.src = img(state.img);
@@ -137,20 +133,22 @@ function render() {
     th.appendChild(b);
   });
 
-  const key = `${state.color.id}|${state.size.id}|${state.style.id}`;
-  const summary = `${state.color.name} / ${state.size.name} / ${state.style.name}`;
+  const price = state.style.price;
+  $("#style-price").textContent = "$" + price;
+  const summary = `${state.style.name} / ${state.color.name}`;
   const buy = $("#buy"), note = $("#buy-note");
-  const link = SHOP.links[key] || SHOP.checkoutUrl;
+  buy.classList.remove("disabled");
+  const link = state.style.checkoutUrl;
   if (link) {
-    const ref = `${state.color.id}_${state.size.id}_${state.style.id}`;
+    const ref = `${state.style.id}_${state.color.id}`;
     buy.href = link + (link.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(ref);
-    buy.textContent = `Buy now — $${SHOP.price}`;
+    buy.textContent = `Buy now — $${price}`;
     buy.target = "_blank"; buy.rel = "noopener";
     note.textContent = `Selected: ${summary}`;
   } else if (SHOP.contactEmail) {
     const body = `Hi OatmealBaby! I'd like to order:\n\n${summary}\nQuantity: 1\n\nName:\nShipping address:\n`;
     buy.href = `mailto:${SHOP.contactEmail}?subject=${encodeURIComponent("Sleep sack order: " + summary)}&body=${encodeURIComponent(body)}`;
-    buy.textContent = `Order — $${SHOP.price}`;
+    buy.textContent = `Order — $${price}`;
     buy.removeAttribute("target");
     note.textContent = `Selected: ${summary}. We'll reply with payment details within 24 hours.`;
   } else {

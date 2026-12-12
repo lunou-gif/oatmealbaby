@@ -3,14 +3,16 @@
 Static site for the OatmealBaby Every-Season Sleep Sack, hosted on GitHub Pages.
 
 ## How to edit
-- **Price, colors, sizes, checkout link, email** → top of `shop.js` (the `SHOP` block).
+- **Styles, prices, colors, checkout links, email** → top of `shop.js` (the `SHOP` block).
+  Each style (Split leg, Bag) has its own `price`, `checkoutUrl` and list of colors.
 - **Text** → `index.html`.
 - **Look** → `style.css`.
-- **Photos** → `images/`.
+- **Photos** → `images/`. **Videos** → `videos/`.
 
 ## Turning on checkout
-1. In Stripe, create a Payment Link for the sleep sack ($59). Add custom fields for Color / Size / Style, and turn on shipping-address collection.
-2. Paste the link into `checkoutUrl` in `shop.js`.
+1. In Stripe, create one Payment Link per style: Split leg ($49) and Bag ($45). Turn on shipping-address collection.
+2. Paste each link into that style's `checkoutUrl` in `shop.js`.
 3. Commit and push. The site updates in about a minute.
 
-Until then, if `contactEmail` is set, the Buy button opens a pre-filled order email. If neither is set, it shows "Coming soon".
+The chosen style and color are sent to Stripe as `client_reference_id` (for example `split_lake`).
+Until a style has a link, its Buy button opens a pre-filled order email if `contactEmail` is set, and otherwise shows "Coming soon".
