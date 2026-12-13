@@ -63,6 +63,14 @@ p { margin: 0 0 1em; }
   .colors-grid img, .colors-grid .tall { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4/5; }
 }
 
+/* support */
+.support { display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: center; max-width: 980px; }
+.support-text .btn { margin: 8px 0 14px; }
+.support-qr { margin: 0; text-align: center; }
+.support-qr img { width: 200px; height: 200px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.support-qr figcaption { font-size: .8rem; color: var(--muted); margin-top: 10px; }
+@media (max-width: 760px) { .support { grid-template-columns: 1fr; gap: 32px; } .support-qr { justify-self: start; } }
+
 /* hero */
 .hero { padding: 64px 0 80px; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 72px; align-items: center; }
