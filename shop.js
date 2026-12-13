@@ -25,8 +25,8 @@ const SHOP = {
   // Each style has its own price, Stripe Payment Link and colors (ids from the list above).
   // Leave checkoutUrl empty until that style's Stripe link charges the right price.
   styles: [
-    { id: "split", name: "Split leg", price: 49, checkoutUrl: "", colors: ["oatmeal", "lake", "elephant"] },
-    { id: "bag",   name: "Bag",       price: 45, checkoutUrl: "", colors: ["forest", "elephant"] },
+    { id: "split", name: "Split leg", price: 49, checkoutUrl: "https://buy.stripe.com/00w9AU5Rv680bTF1eX53O02", colors: ["oatmeal", "lake", "elephant"] },
+    { id: "bag",   name: "Bag",       price: 45, checkoutUrl: "https://buy.stripe.com/8x228sa7L7c4e1Nf5N53O01", colors: ["forest", "elephant"] },
   ],
 
   // Creator videos (files in videos/). Shown in "Real families".
