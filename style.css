@@ -181,6 +181,9 @@ details p, details table { color: var(--muted); }
 .founder { margin: 0; }
 .founder img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); }
 .story-body { max-width: 620px; color: var(--muted); }
+.story-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 56px; }
+.story-gallery img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); }
+@media (max-width: 760px) { .story-gallery { grid-template-columns: repeat(2, 1fr); margin-top: 36px; } }
 @media (max-width: 760px) { .story-row { grid-template-columns: 1fr; gap: 28px; } .founder { max-width: 300px; } }
 .sig { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 1.1rem; }
 
