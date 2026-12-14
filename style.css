@@ -151,6 +151,7 @@ p { margin: 0 0 1em; }
 .opt legend { font-weight: 500; font-size: .92rem; margin-bottom: 12px; padding: 0; width: 100%; display: flex; gap: 10px; align-items: baseline; }
 .opt legend b { font-weight: 400; color: var(--muted); }
 .opt-link { margin-left: auto; font-size: .82rem; color: var(--muted); }
+.fit { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
 .swatches, .pills { display: flex; flex-wrap: wrap; gap: 10px; }
 .swatch { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--bg); outline: 1px solid var(--line); cursor: pointer; }
 .swatch[aria-pressed="true"] { outline: 1.5px solid var(--ink); }
