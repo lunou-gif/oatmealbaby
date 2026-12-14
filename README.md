@@ -16,3 +16,6 @@ Static site for the OatmealBaby Every-Season Sleep Sack, hosted on GitHub Pages.
 
 The chosen style and color are sent to Stripe as `client_reference_id` (for example `split_lake`).
 Until a style has a link, its Buy button opens a pre-filled order email if `contactEmail` is set, and otherwise shows "Coming soon".
+
+## After editing shop.js or style.css
+Bump the `?v=` number on the `style.css` and `shop.js` lines in `index.html` (any new number works, e.g. today's date and time). Otherwise visitors may keep seeing the old file for up to 10 minutes.
