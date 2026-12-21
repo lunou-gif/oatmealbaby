@@ -7,7 +7,7 @@ const SHOP = {
   // (e.g. "split_elephant") on each payment.
 
   contactEmail: "",
-  instagram: "",   // e.g. "https://instagram.com/oatmealbaby"
+  instagram: "https://www.instagram.com/oatmealbabystore/",
 
   colors: [
     { id: "elephant", name: "Heather Elephant", hex: "#B9B8B6",
@@ -56,7 +56,7 @@ $("#year").textContent = new Date().getFullYear();
 
 const contact = $("#contact");
 if (SHOP.contactEmail) contact.innerHTML += `<a href="mailto:${SHOP.contactEmail}">${SHOP.contactEmail}</a>`;
-if (SHOP.instagram) contact.innerHTML += `<a href="${SHOP.instagram}" target="_blank" rel="noopener">Instagram</a>`;
+if (SHOP.instagram) contact.innerHTML += `<a href="${SHOP.instagram}" target="_blank" rel="noopener">Instagram @oatmealbabystore</a>`;
 
 document.querySelectorAll("[data-open]").forEach((a) =>
   a.addEventListener("click", () => { const d = document.getElementById(a.dataset.open); if (d) d.open = true; }));
